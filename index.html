@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f141a">
+  <title>TG-Private</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ios2026.css">
+<link rel="stylesheet" href="stars-wallet.css">
+<link rel="stylesheet" href="turbo.css">
+<link rel="stylesheet" href="ton-map.css">
+<link rel="stylesheet" href="collectible.css">
+<link rel="stylesheet" href="profile-cards.css">
+</head>
+<body>
+<div id="ios-bg-fx"></div>
+
+<div id="app">
+  <div id="fragment-root"></div>
+  <nav id="bottom-nav" class="bottom-nav"></nav>
+</div>
+
+
+
+
+<!-- Коллекционная карточка (юзернейм / номер / подарок) -->
+<div id="col-overlay" class="col-overlay">
+  <div class="col-sheet" id="colSheet"></div>
+</div>
+
+<!-- TON Network & NFT Map -->
+<div id="ton-map-overlay" class="tm-overlay">
+  <div class="tm-top">
+    <div class="tm-top-row">
+      <button class="tm-close" id="tmClose">←</button>
+      <div class="tm-title">TON Network & NFT Map</div>
+      <div class="tm-price" id="tmPrice">TON $5.42</div>
+    </div>
+    <div class="tm-stats">
+      <div class="tm-stat"><div class="n" id="tmTxCount">0</div><div class="l">Мои транзакции</div></div>
+      <div class="tm-stat"><div class="n" id="tmPortfolio">0 TON</div><div class="l">Объём портфеля</div></div>
+      <div class="tm-stat"><div class="n" id="tmNftCount">0</div><div class="l">Мои активы</div></div>
+    </div>
+    <div class="tm-filters">
+      <button class="tm-chip active" data-layer="all">Все узлы</button>
+      <button class="tm-chip" data-layer="nft">NFT-подарки</button>
+      <button class="tm-chip" data-layer="handles">Юзернеймы и +888</button>
+    </div>
+  </div>
+
+  <div class="tm-canvas-wrap">
+    <canvas id="tmCanvas"></canvas>
+  </div>
+
+  <div class="tm-node-card" id="tmNodeCard">
+    <button class="tm-card-close" id="tmCardClose">✕</button>
+    <div class="tm-card-title" id="tmCardTitle">—</div>
+    <div class="tm-card-grid">
+      <div><span>Хэш блока</span><b id="tmCardHash">—</b></div>
+      <div><span>Комиссия</span><b>0.05 TON</b></div>
+      <div><span>Статус</span><b class="tm-status">Confirmed</b></div>
+      <div><span>Дата</span><b id="tmCardDate">—</b></div>
+      <div><span>Сумма</span><b id="tmCardAmount">—</b></div>
+      <div><span>Тип</span><b id="tmCardType">—</b></div>
+    </div>
+    <button class="tm-card-go" id="tmCardGo">Перейти к NFT →</button>
+  </div>
+</div>
+
+<!-- Telegram Stars Wallet -->
+<div id="stars-wallet-overlay" class="sw-overlay">
+  <div class="sw-sheet">
+    <div class="sw-handle"></div>
+    <div class="sw-header">
+      <div class="sw-title">Telegram Stars</div>
+      <button class="sw-close" id="swClose">✕</button>
+    </div>
+    <div class="sw-balance">
+      <div class="sw-balance-star">⭐</div>
+      <div class="sw-balance-num" id="swBalance">0</div>
+      <div class="sw-balance-label">Ваш баланс звёзд</div>
+    </div>
+    <div class="sw-quick">
+      <button class="sw-quick-btn" data-amount="100">+100 ★</button>
+      <button class="sw-quick-btn" data-amount="500">+500 ★</button>
+      <button class="sw-quick-btn" data-amount="2500">+2 500 ★</button>
+      <button class="sw-quick-btn" data-amount="10000">+10 000 ★</button>
+    </div>
+    <div class="sw-exchange">
+      <div class="sw-exchange-title">Обмен TON ↔ Stars</div>
+      <div class="sw-exchange-row">
+        <input class="sw-input" id="swAmount" type="number" placeholder="Сумма" value="100">
+        <button class="sw-ex-btn" id="swTonToStars">TON → ★</button>
+        <button class="sw-ex-btn" id="swStarsToTon">★ → TON</button>
+      </div>
+      <div class="sw-rate">Курс: 1 TON = 100 ★</div>
+      <div class="sw-ton-bal" id="swTonBalance">Баланс TON: 0</div>
+    </div>
+    <div class="sw-history-title">История операций</div>
+    <div class="sw-history" id="swHistory"></div>
+  </div>
+</div>
+
+<!-- iOS контекстное меню (долгое нажатие) -->
+<div id="ios-context-overlay" class="ios-ctx-overlay">
+  <div class="ios-ctx-reactions" id="ios-ctx-reactions"></div>
+  <div class="ios-ctx-card" id="ios-ctx-card"></div>
+  <div class="ios-ctx-menu" id="ios-ctx-menu"></div>
+</div>
+
+<!-- iOS bottom sheet -->
+<div id="ios-sheet-overlay" class="ios-sheet-overlay">
+  <div class="ios-sheet" id="ios-sheet">
+    <div class="ios-sheet-handle"></div>
+    <div class="ios-sheet-title" id="ios-sheet-title"></div>
+    <div class="ios-sheet-body" id="ios-sheet-body"></div>
+    <div class="ios-sheet-actions" id="ios-sheet-actions"></div>
+  </div>
+</div>
+
+<script src="vendor/lottie.min.js"></script>
+<script src="js/lottie-gifts.js"></script>
+<script src="js/api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/live.js"></script>
+<script src="js/ios.js"></script>
+<script src="js/stars-wallet.js"></script>
+<script src="js/ton-map.js"></script>
+<script src="js/collectible.js"></script>
+
+<script src="js/views/chats.js"></script>
+<script src="js/views/chat.js"></script>
+<script src="js/views/calls.js"></script>
+<script src="js/views/market.js"></script>
+<script src="js/views/stars.js"></script>
+<script src="js/views/gifts.js"></script>
+<script src="js/views/wallet.js"></script>
+<script src="js/views/profile.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/views/accounts.js"></script>
+<script src="js/views/admin.js"></script>
+<script src="js/views/contacts.js"></script>
+<script src="js/views/privacy.js"></script>
+<script src="js/views/devices.js"></script>
+<script src="js/views/blocked.js"></script>
+<script src="js/views/premium.js"></script>
+<script src="js/views/folders.js"></script>
+<script src="js/views/notifications.js"></script>
+<script src="js/views/auth.js"></script>
+<script src="js/views/nft.js"></script>
+<script src="js/views/channels.js"></script>
+<script src="js/views/security.js"></script>
+<script src="js/views/sessions.js"></script>
+<script src="js/views/saved.js"></script>
+<script src="js/views/mygifts.js"></script>
+<script src="js/views/gift.js"></script>
+<script src="js/views/links.js"></script>
+<script src="js/views/search.js"></script>
+<script src="js/views/nftcollection.js"></script>
+<script src="js/views/changelog.js"></script>
+
+<script src="js/router.js"></script>
+<script src="js/app.js"></script>
+<script src="js/diagnose.js"></script>
+<script src="js/turbo.js"></script>
+</body>
+</html>

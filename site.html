@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TG-Private — наш Telegram</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="site">
+  <header class="site-head">
+    <div class="logo">✈ TG-Private</div>
+    <nav class="nav">
+      <a href="#features">Возможности</a>
+      <a href="#stats">Статистика</a>
+      <a href="#auth">Вход</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <h1>Твой собственный <span class="grad">Telegram</span></h1>
+    <p>Приватный мессенджер: чаты, каналы, NFT-маркет, подарки, звёзды, TON-кошелёк, Premium — всё локально.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#auth">Войти или создать аккаунт</a>
+      <a class="btn gold" href="/fragment.html">💎 Fragment</a>
+      <a class="btn ghost" href="/#/gifts">🎁 Подарки</a>
+    </div>
+    <div class="hero-badges">
+      <span>🔒 Приватно</span><span>⚡ Локально</span><span>💎 NFT и TON</span><span>⭐ Premium</span>
+    </div>
+  </section>
+
+  <section id="stats" class="stats">
+    <div class="stat"><div class="n" id="stAcc">—</div><div class="l">аккаунтов</div></div>
+    <div class="stat"><div class="n" id="stChats">—</div><div class="l">чатов</div></div>
+    <div class="stat"><div class="n" id="stChannels">—</div><div class="l">каналов</div></div>
+    <div class="stat"><div class="n" id="stLots">—</div><div class="l">NFT-лотов</div></div>
+    <div class="stat"><div class="n" id="stGifts">—</div><div class="l">подарков</div></div>
+    <div class="stat"><div class="n" id="stVersion">—</div><div class="l">версия</div></div>
+  </section>
+
+  <section id="auth" class="auth-section">
+    <h2>Вход в TG-Private</h2>
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Вход</button>
+        <button class="auth-tab" data-tab="register">Регистрация</button>
+      </div>
+
+      <div class="auth-panel" id="panel-login">
+        <input class="auth-input" id="lg_user" placeholder="Username (без @)" autocomplete="off">
+        <input class="auth-input" id="lg_pass" type="password" placeholder="Пароль">
+        <button class="btn primary full" id="lg_btn">Войти</button>
+        <div class="auth-msg" id="lg_msg"></div>
+      </div>
+
+      <div class="auth-panel" id="panel-register" style="display:none">
+        <input class="auth-input" id="rg_name" placeholder="Имя">
+        <input class="auth-input" id="rg_user" placeholder="Username (без @)">
+        <input class="auth-input" id="rg_pass" type="password" placeholder="Пароль">
+        <input class="auth-input" id="rg_inv" placeholder="Код приглашения (необязательно)">
+        <button class="btn gold full" id="rg_btn">Создать аккаунт</button>
+        <div class="auth-msg" id="rg_msg"></div>
+      </div>
+
+      <div class="auth-logged" id="auth-logged" style="display:none">
+        <div id="auth-who"></div>
+        <a class="btn primary full" href="/">Открыть Telegram Web</a>
+        <button class="btn ghost full" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+    <p class="auth-hint">После входа откроется Telegram Web с твоим аккаунтом. Регистрация создаёт новый аккаунт и сразу входит в него.</p>
+  </section>
+
+  <section id="features" class="features">
+    <h2>Что внутри</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">💬</div><h3>Чаты</h3><p>Личные переписки, ответы, реакции, опросы, голосовые, стикеры, вложения, закреплённые сообщения.</p></div>
+      <div class="card"><div class="ico">📢</div><h3>Каналы</h3><p>Создавай каналы, публикуй посты, подписывайся.</p></div>
+      <div class="card"><div class="ico">💎</div><h3>Fragment</h3><p>Маркет NFT: юзернеймы, номера +888, подарки, аукционы.</p></div>
+      <div class="card"><div class="ico">🎁</div><h3>Подарки</h3><p>Каталог, письма, серийные номера, коллекции, анимация.</p></div>
+      <div class="card"><div class="ico">⭐</div><h3>Звёзды и TON</h3><p>Баланс, кошелёк, переводы, история.</p></div>
+      <div class="card"><div class="ico">🛡</div><h3>Безопасность</h3><p>Сессии, 2FA, заморозка, удаление аккаунта.</p></div>
+      <div class="card"><div class="ico">🔍</div><h3>Глобальный поиск</h3><p>По чатам, сообщениям, каналам, NFT, подаркам.</p></div>
+      <div class="card"><div class="ico">⭐</div><h3>Premium</h3><p>Тарифы, бонусы, премиум-бейдж.</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>✈ TG-Private — наш Telegram</div>
+    <div class="foot-links">
+      <a href="/">Web</a><a href="/fragment.html">Fragment</a><a href="/#/changelog">Что нового</a><a href="/#/links">Ссылки</a>
+    </div>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

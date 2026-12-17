@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fragment — маркетплейс</title>
+  <link rel="stylesheet" href="fragment.css">
+  <link rel="stylesheet" href="turbo.css">
+  <script src="vendor/lottie.min.js"></script>
+  <script src="js/diagnose.js"></script>
+</head>
+<body>
+<div id="frag-app">
+
+  <!-- ШАПКА -->
+  <header class="fr-head">
+    <div class="fr-logo">▽ FRAGMENT</div>
+    <button class="fr-connect" id="frConnect">▽ Connect TON</button>
+    <button class="fr-burger" id="frBurger">☰</button>
+  </header>
+
+  <!-- ВКЛАДКИ -->
+  <nav class="fr-tabs" id="frTabs">
+    <button class="fr-tab active" data-tab="usernames">Usernames</button>
+    <button class="fr-tab" data-tab="numbers">Numbers</button>
+    <button class="fr-tab" data-tab="gifts">Gifts</button>
+    <button class="fr-tab" data-tab="stars">Stars</button>
+    <button class="fr-tab" data-tab="premium">Premium</button>
+  </nav>
+
+  <!-- КОНТЕНТ -->
+  <main class="fr-content" id="frContent"></main>
+
+  <!-- ШТОРКА ПОКУПКИ -->
+  <div class="fr-sheet-overlay" id="frSheetOverlay">
+    <div class="fr-sheet" id="frSheet"></div>
+  </div>
+
+  <!-- ОВЕРЛЕЙ САЛЮТА -->
+  <div class="fr-salute-overlay" id="frSaluteOverlay">
+    <div class="fr-salute-card" id="frSaluteCard"></div>
+    <div class="confetti" id="frConfetti"></div>
+  </div>
+
+</div>
+<script src="fragment.js"></script>
+<script src="js/turbo.js"></script>
+</body>
+</html>
