@@ -1,3 +1,4 @@
+
 name: Build APK
 on: [push]
 jobs:
@@ -15,8 +16,8 @@ jobs:
       - name: Build APK
         run: |
           mkdir -p www
-          cp *.html www/ 2>/dev/null || true
-          cp -r gifts www/ 2>/dev/null || true
+          cp -r * www/ 2>/dev/null || true
+          rm -rf www/www www/.github
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Telegram" "com.my.telegram" --web-dir=www
