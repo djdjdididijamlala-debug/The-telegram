@@ -1,172 +1,308 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark" data-accent="ios">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0f141a">
-  <title>TG-Private</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ios2026.css">
-<link rel="stylesheet" href="stars-wallet.css">
-<link rel="stylesheet" href="turbo.css">
-<link rel="stylesheet" href="ton-map.css">
-<link rel="stylesheet" href="collectible.css">
-<link rel="stylesheet" href="profile-cards.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TG-Private</title>
+<style>
+  :root {
+    --bg: #0b1017;
+    --surface: rgba(23, 33, 43, 0.78);
+    --surface-solid: #17212b;
+    --surface2: rgba(32, 44, 58, 0.85);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f5f7fa;
+    --sub: #8a9bb0;
+    --accent: #0a84ff;
+    --star: #ffb800;
+    --ton: #0098ea;
+    --danger: #ff453a;
+    --blur: 18px;
+  }
+  [data-accent="neon"] { --accent: #0098ea; }
+  [data-accent="stars"] { --accent: #ffb800; }
+  [data-accent="pepe"] { --accent: #30d158; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 84px; }
+  #ios-bg-fx { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .ios-snow, .ios-spark { position: fixed; top: -12px; color: rgba(255,255,255,0.45); animation: fall linear infinite; pointer-events: none; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+  #app { position: relative; z-index: 1; max-width: 540px; margin: 0 auto; min-height: 100vh; }
+  #fragment-root { padding-bottom: 78px; }
+  .settings-extra-pad { padding-bottom: 30px; }
+
+  /* Topbar */
+  .topbar { position: sticky; top: 0; z-index: 30; background: rgba(16, 23, 33, 0.82); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .topbar-left { display: flex; align-items: center; gap: 10px; }
+  .topbar h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  .topbar .subtitle { font-size: 12px; color: var(--sub); }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+  /* iOS 2026 Glass Cards & Rows */
+  .card, .pf-card, .ios-custom-container, .channel-hero, .gift-detail {
+    background: var(--surface);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    margin: 10px 12px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+  .ios-custom-container { padding: 14px 16px; }
+  .row, .pf-row, .ios-menu-row, .account-item, .chat-item, .channel-item, .market-card {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .row:last-child, .pf-row:last-child, .ios-menu-row:last-child, .account-item:last-child, .chat-item:last-child { border-bottom: none; }
+  .row:active, .pf-row:active, .ios-menu-row:active, .chat-item:active { background: var(--surface2); }
+  .pf-divider { height: 1px; background: var(--border); margin: 4px 16px; }
+
+  .ios-menu-row .ico {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .row .ico { font-size: 20px; width: 30px; text-align: center; flex-shrink: 0; }
+  .row .txt, .ios-menu-row .txt { flex: 1; font-size: 15px; font-weight: 500; }
+  .row .val, .ios-menu-row .val { font-size: 13px; color: var(--sub); }
+
+  /* Avatars */
+  .avatar, .channel-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #fff; flex-shrink: 0; overflow: hidden;
+    background: linear-gradient(135deg, var(--accent), #5856d6);
+  }
+
+  /* Buttons & Pills */
+  .pill, .gift-tab, .pf-gifts-tab {
+    background: var(--surface2); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 16px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.15s;
+  }
+  .pill.dark { background: rgba(15, 22, 32, 0.9); }
+  .pill.active, .gift-tab.active, .pf-gifts-tab.active, .pill.best {
+    background: var(--accent); color: #fff; border-color: transparent;
+    box-shadow: 0 4px 12px rgba(10,132,255,0.3);
+  }
+  .pill.danger { background: rgba(255, 69, 58, 0.18); color: var(--danger); }
+  .icon-btn, .attach-btn { background: none; border: none; color: var(--text); font-size: 20px; padding: 6px; cursor: pointer; }
+  .mini { background: rgba(10,132,255,0.18); color: #64b5f6; border: none; padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+
+  input, textarea, select { width: 100%; background: rgba(36, 47, 61, 0.85); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; color: #fff; font-size: 15px; outline: none; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  button.primary, .btn-primary { width: 100%; background: var(--accent); color: #fff; border: none; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .empty { text-align: center; padding: 36px 20px; color: var(--sub); font-size: 14px; }
+
+  /* Chat Screen */
+  .chat-body { display: flex; flex-direction: column; height: calc(100vh - 130px); }
+  .chat-messages, .channel-posts { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .bubble-row { display: flex; flex-direction: column; }
+  .bubble { max-width: 78%; padding: 9px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.38; background: #182533; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .bubble.out, .bubble-row.out .bubble { background: #2b5278; align-self: flex-end; border-bottom-right-radius: 4px; border-bottom-left-radius: 16px; }
+  .chat-input-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface-solid); border-top: 1px solid var(--border); }
+  .chat-input { flex: 1; border-radius: 20px; padding: 9px 14px; }
+  .emoji-bar { display: flex; gap: 8px; padding: 6px 12px; overflow-x: auto; background: var(--surface-solid); }
+  .emoji-item { font-size: 20px; cursor: pointer; padding: 2px 6px; }
+
+  /* Gifts & NFT Grids */
+  .gift-tabs, .pf-gifts-tabs { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; }
+  .gift-tabs::-webkit-scrollbar, .pf-gifts-tabs::-webkit-scrollbar { display: none; }
+  .gift-grid, .gift-grid-3d, .pf-gifts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 12px; }
+  .gift-card, .pf-gift-card {
+    background: var(--surface); border-radius: 16px; padding: 10px 8px; text-align: center;
+    border: 1px solid var(--border); cursor: pointer; position: relative;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .gift-card:active, .pf-gift-card:active { transform: scale(0.95); }
+  .gift-media-box { width: 64px; height: 64px; margin: 4px auto 6px; display: flex; align-items: center; justify-content: center; }
+  .gift-real-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  .gift-real-emoji { font-size: 40px; }
+  .nft-hero { padding: 20px 16px; text-align: center; background: linear-gradient(135deg, rgba(10,132,255,0.2), rgba(88,86,214,0.2)); }
+  .gift-detail { padding: 18px; text-align: center; }
+  .gift-detail-info-center { margin: 12px 0; text-align: center; }
+  .gift-exchange-btn { width: 100%; background: rgba(255,184,0,0.18); color: var(--star); border: 1px solid rgba(255,184,0,0.35); padding: 11px; border-radius: 12px; font-weight: 700; margin-top: 8px; cursor: pointer; }
+
+  /* Floating iOS 2026 Bottom Nav */
+  #bottom-nav {
+    position: fixed; bottom: 10px; left: 12px; right: 12px; z-index: 40;
+    background: rgba(22, 31, 43, 0.88);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 26px;
+    display: flex; justify-content: space-around;
+    padding: 7px 6px;
+    max-width: 516px; margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  .nav-item { flex: 1; background: none; border: none; color: var(--sub); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 0; border-radius: 18px; transition: all 0.15s; }
+  .nav-item.active { color: #fff; background: rgba(10,132,255,0.22); }
+  .nav-icon { font-size: 19px; }
+
+  /* Bottom Sheets & Modals */
+  .modal-overlay, #col-overlay, #ios-sheet-overlay, #ios-context-overlay, #stars-wallet-overlay, #ton-map-overlay, #diagOverlay, .gift-sheet-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(6px);
+    z-index: 100; display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.show, #col-overlay.show, #ios-sheet-overlay.show, #ios-context-overlay.show, #stars-wallet-overlay.show, #ton-map-overlay.show, #diagOverlay.show, .gift-sheet-overlay.show {
+    display: flex;
+  }
+  .modal, #colSheet, .ios-sheet, .sw-sheet, .tn-sheet, .gift-sheet {
+    background: #17212b; width: 100%; max-width: 540px;
+    border-radius: 24px 24px 0 0; padding: 16px 18px 28px;
+    max-height: 88vh; overflow-y: auto; border-top: 1px solid rgba(255,255,255,0.12);
+    animation: slideUp 0.22s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-handle, .col-handle, .gift-sheet-handle { width: 38px; height: 4px; background: #3b4b5e; border-radius: 2px; margin: 0 auto 14px; }
+  .modal-title { font-size: 18px; font-weight: 700; text-align: center; margin-bottom: 12px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .modal-btn, .col-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+  .modal-btn.ghost, .col-btn.dark { background: var(--surface2); color: var(--text); }
+
+  /* Toast */
+  #toast, #tg-col-toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(28,39,52,0.95); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; z-index: 300; opacity: 0; pointer-events: none; transition: all 0.2s; border: 1px solid var(--border); }
+  #toast.show, #tg-col-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
 </head>
 <body>
 <div id="ios-bg-fx"></div>
 
 <div id="app">
   <div id="fragment-root"></div>
-  <nav id="bottom-nav" class="bottom-nav"></nav>
+  <nav id="bottom-nav"></nav>
 </div>
 
-
-
-
-<!-- Коллекционная карточка (юзернейм / номер / подарок) -->
-<div id="col-overlay" class="col-overlay">
-  <div class="col-sheet" id="colSheet"></div>
+<div id="col-overlay">
+  <div id="colSheet"></div>
 </div>
 
-<!-- TON Network & NFT Map -->
-<div id="ton-map-overlay" class="tm-overlay">
-  <div class="tm-top">
-    <div class="tm-top-row">
-      <button class="tm-close" id="tmClose">←</button>
-      <div class="tm-title">TON Network & NFT Map</div>
-      <div class="tm-price" id="tmPrice">TON $5.42</div>
-    </div>
-    <div class="tm-stats">
-      <div class="tm-stat"><div class="n" id="tmTxCount">0</div><div class="l">Мои транзакции</div></div>
-      <div class="tm-stat"><div class="n" id="tmPortfolio">0 TON</div><div class="l">Объём портфеля</div></div>
-      <div class="tm-stat"><div class="n" id="tmNftCount">0</div><div class="l">Мои активы</div></div>
-    </div>
-    <div class="tm-filters">
-      <button class="tm-chip active" data-layer="all">Все узлы</button>
-      <button class="tm-chip" data-layer="nft">NFT-подарки</button>
-      <button class="tm-chip" data-layer="handles">Юзернеймы и +888</button>
-    </div>
-  </div>
-
-  <div class="tm-canvas-wrap">
-    <canvas id="tmCanvas"></canvas>
-  </div>
-
-  <div class="tm-node-card" id="tmNodeCard">
-    <button class="tm-card-close" id="tmCardClose">✕</button>
-    <div class="tm-card-title" id="tmCardTitle">—</div>
-    <div class="tm-card-grid">
-      <div><span>Хэш блока</span><b id="tmCardHash">—</b></div>
-      <div><span>Комиссия</span><b>0.05 TON</b></div>
-      <div><span>Статус</span><b class="tm-status">Confirmed</b></div>
-      <div><span>Дата</span><b id="tmCardDate">—</b></div>
-      <div><span>Сумма</span><b id="tmCardAmount">—</b></div>
-      <div><span>Тип</span><b id="tmCardType">—</b></div>
-    </div>
-    <button class="tm-card-go" id="tmCardGo">Перейти к NFT →</button>
+<div id="ios-sheet-overlay">
+  <div class="ios-sheet">
+    <div class="modal-handle"></div>
+    <div id="ios-sheet-title" class="modal-title"></div>
+    <div id="ios-sheet-body"></div>
+    <div id="ios-sheet-actions" class="modal-actions"></div>
   </div>
 </div>
 
-<!-- Telegram Stars Wallet -->
-<div id="stars-wallet-overlay" class="sw-overlay">
+<div id="ios-context-overlay">
+  <div class="ios-sheet">
+    <div id="ios-ctx-card"></div>
+    <div id="ios-ctx-reactions"></div>
+    <div id="ios-ctx-menu"></div>
+  </div>
+</div>
+
+<div id="stars-wallet-overlay">
   <div class="sw-sheet">
-    <div class="sw-handle"></div>
-    <div class="sw-header">
-      <div class="sw-title">Telegram Stars</div>
-      <button class="sw-close" id="swClose">✕</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3>Кошелёк Stars ★</h3>
+      <button id="swClose" class="icon-btn">✕</button>
     </div>
-    <div class="sw-balance">
-      <div class="sw-balance-star">⭐</div>
-      <div class="sw-balance-num" id="swBalance">0</div>
-      <div class="sw-balance-label">Ваш баланс звёзд</div>
-    </div>
-    <div class="sw-quick">
-      <button class="sw-quick-btn" data-amount="100">+100 ★</button>
-      <button class="sw-quick-btn" data-amount="500">+500 ★</button>
-      <button class="sw-quick-btn" data-amount="2500">+2 500 ★</button>
-      <button class="sw-quick-btn" data-amount="10000">+10 000 ★</button>
-    </div>
-    <div class="sw-exchange">
-      <div class="sw-exchange-title">Обмен TON ↔ Stars</div>
-      <div class="sw-exchange-row">
-        <input class="sw-input" id="swAmount" type="number" placeholder="Сумма" value="100">
-        <button class="sw-ex-btn" id="swTonToStars">TON → ★</button>
-        <button class="sw-ex-btn" id="swStarsToTon">★ → TON</button>
+    <div style="font-size:28px;font-weight:800;color:var(--star);margin-bottom:10px;">★ <span id="swBalance">0</span></div>
+    <input id="swAmount" type="number" placeholder="Сумма звёзд..." style="margin-bottom:8px;">
+    <button id="swTopup" class="btn-primary" style="margin-bottom:8px;">Пополнить звёзды</button>
+    <div style="font-size:13px;color:var(--sub);margin:6px 0;">Баланс TON: <b id="swTonBalance">0</b> • Доступно ★: <b id="swTonTopStars">0</b></div>
+    <button id="swStarsToTon" class="pill" style="width:100%;justify-content:center;margin-bottom:12px;">Обменять Stars → TON</button>
+    <div id="swHistory"></div>
+  </div>
+</div>
+
+<div id="ton-map-overlay">
+  <div class="tn-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div>
+        <div id="tnCardTitle" style="font-weight:800;font-size:17px;">TON Space 2026</div>
+        <div id="tnCardType" style="font-size:12px;color:var(--sub);">Кошелёк и карта</div>
       </div>
-      <div class="sw-rate">Курс: 1 TON = 100 ★</div>
-      <div class="sw-ton-bal" id="swTonBalance">Баланс TON: 0</div>
+      <button id="tnClose" class="icon-btn">✕</button>
     </div>
-    <div class="sw-history-title">История операций</div>
-    <div class="sw-history" id="swHistory"></div>
+    <div id="tnModeCard" class="card" style="padding:18px;margin:0 0 10px;background:linear-gradient(135deg,#0088cc,#1d3557);">
+      <div style="font-size:26px;font-weight:800;" id="tnCardAmount">0.00 TON</div>
+      <div style="font-size:13px;opacity:0.85;" id="tnPrice">$5.42</div>
+      <div style="font-size:11px;opacity:0.75;margin-top:6px;" id="tnCardHash">UQBx...2026</div>
+      <div style="font-size:11px;opacity:0.75;" id="tnCardDate">2026</div>
+      <button id="tnCardClose" style="display:none;"></button>
+      <button id="tnCardGo" style="display:none;"></button>
+    </div>
+    <canvas id="tnCanvas" style="width:100%;height:140px;border-radius:14px;background:#0b1118;display:block;margin-bottom:10px;"></canvas>
+    <div id="tnPortfolio" style="font-size:13px;margin-bottom:8px;"></div>
+    <div style="font-size:12px;color:var(--sub);">NFT: <span id="tnNftCount">0</span> • Транзакций: <span id="tnTxCount">0</span></div>
   </div>
 </div>
 
-<!-- iOS контекстное меню (долгое нажатие) -->
-<div id="ios-context-overlay" class="ios-ctx-overlay">
-  <div class="ios-ctx-reactions" id="ios-ctx-reactions"></div>
-  <div class="ios-ctx-card" id="ios-ctx-card"></div>
-  <div class="ios-ctx-menu" id="ios-ctx-menu"></div>
-</div>
-
-<!-- iOS bottom sheet -->
-<div id="ios-sheet-overlay" class="ios-sheet-overlay">
-  <div class="ios-sheet" id="ios-sheet">
-    <div class="ios-sheet-handle"></div>
-    <div class="ios-sheet-title" id="ios-sheet-title"></div>
-    <div class="ios-sheet-body" id="ios-sheet-body"></div>
-    <div class="ios-sheet-actions" id="ios-sheet-actions"></div>
+<div id="diagOverlay">
+  <div class="ios-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3>Диагностика TG-Private</h3>
+      <button id="diagClose" class="icon-btn">✕</button>
+    </div>
+    <pre id="diagText" style="font-size:12px;white-space:pre-wrap;color:var(--sub);"></pre>
   </div>
 </div>
 
-<script src="vendor/lottie.min.js"></script>
-<script src="js/lottie-gifts.js"></script>
-<script src="js/api.js"></script>
-<script src="js/store.js"></script>
-<script src="js/components.js"></script>
-<script src="js/live.js"></script>
-<script src="js/ios.js"></script>
-<script src="js/stars-wallet.js"></script>
-<script src="js/ton-map.js"></script>
-<script src="js/collectible.js"></script>
+<div id="toast"></div>
+<div id="tg-col-toast"></div>
 
-<script src="js/views/chats.js"></script>
-<script src="js/views/chat.js"></script>
-<script src="js/views/calls.js"></script>
-<script src="js/views/market.js"></script>
-<script src="js/views/stars.js"></script>
-<script src="js/views/gifts.js"></script>
-<script src="js/views/wallet.js"></script>
-<script src="js/views/profile.js"></script>
-<script src="js/views/settings.js"></script>
-<script src="js/views/accounts.js"></script>
-<script src="js/views/admin.js"></script>
-<script src="js/views/contacts.js"></script>
-<script src="js/views/privacy.js"></script>
-<script src="js/views/devices.js"></script>
-<script src="js/views/blocked.js"></script>
-<script src="js/views/premium.js"></script>
-<script src="js/views/folders.js"></script>
-<script src="js/views/notifications.js"></script>
-<script src="js/views/auth.js"></script>
-<script src="js/views/nft.js"></script>
-<script src="js/views/channels.js"></script>
-<script src="js/views/security.js"></script>
-<script src="js/views/sessions.js"></script>
-<script src="js/views/saved.js"></script>
-<script src="js/views/mygifts.js"></script>
-<script src="js/views/gift.js"></script>
-<script src="js/views/links.js"></script>
-<script src="js/views/search.js"></script>
-<script src="js/views/nftcollection.js"></script>
-<script src="js/views/changelog.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/store.js"></script>
+<script src="/js/components.js"></script>
+<script src="/js/router.js"></script>
+<script src="/js/live.js"></script>
+<script src="/js/ios.js"></script>
+<script src="/js/lottie-gifts.js"></script>
+<script src="/js/collectible.js"></script>
+<script src="/js/stars-wallet.js"></script>
+<script src="/js/ton-map.js"></script>
+<script src="/js/diagnose.js"></script>
 
-<script src="js/router.js"></script>
-<script src="js/app.js"></script>
-<script src="js/diagnose.js"></script>
-<script src="js/turbo.js"></script>
+<script src="/js/views/auth.js"></script>
+<script src="/js/views/chats.js"></script>
+<script src="/js/views/chat.js"></script>
+<script src="/js/views/calls.js"></script>
+<script src="/js/views/contacts.js"></script>
+<script src="/js/views/channels.js"></script>
+<script src="/js/views/profile.js"></script>
+<script src="/js/views/settings.js"></script>
+<script src="/js/views/accounts.js"></script>
+<script src="/js/views/folders.js"></script>
+<script src="/js/views/privacy.js"></script>
+<script src="/js/views/security.js"></script>
+<script src="/js/views/sessions.js"></script>
+<script src="/js/views/devices.js"></script>
+<script src="/js/views/notifications.js"></script>
+<script src="/js/views/premium.js"></script>
+<script src="/js/views/stars.js"></script>
+<script src="/js/views/wallet.js"></script>
+<script src="/js/views/market.js"></script>
+<script src="/js/views/gifts.js"></script>
+<script src="/js/views/gift.js"></script>
+<script src="/js/views/mygifts.js"></script>
+<script src="/js/views/nft.js"></script>
+<script src="/js/views/nftcollection.js"></script>
+<script src="/js/views/links.js"></script>
+<script src="/js/views/saved.js"></script>
+<script src="/js/views/search.js"></script>
+<script src="/js/views/blocked.js"></script>
+<script src="/js/views/changelog.js"></script>
+<script src="/js/views/admin.js"></script>
+
+<script src="/js/app.js"></script>
+<script src="/js/turbo.js"></script>
 </body>
 </html>
